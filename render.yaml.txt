@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: point-to-client-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: FIREBASE_PROJECT_ID
+        value: gen-lang-client-0598175570
+      - key: FIRESTORE_DATABASE_ID
+        value: ai-studio-android-pointtoc-6fbf20fa-9eca-46ab-ad25-75c99d2240c1
+      - key: FIREBASE_STORAGE_BUCKET
+        value: gen-lang-client-0598175570.firebasestorage.app
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: CONFIG_ENCRYPTION_KEY
+        generateValue: true
+      - key: FAMGATEWAY_BASE_URL
+        value: https://famgateway.in/api
+      - key: FAMGATEWAY_EXPECTED_UPI_ID
+        value: 8707641344@fam
+      - key: FAMGATEWAY_API_KEY
+        sync: false
+      - key: LIVE_MONEY_MOVEMENT_ENABLED
+        value: "false"
+      - key: DEFAULT_APPLICATION_FEE_PERCENT
+        value: "5"
+      - key: MIN_FUNDING_PAISE
+        value: "10000"
+      - key: MIN_WITHDRAWAL_PAISE
+        value: "10000"
+      - key: PTC_SUPPORT_PHONE
+        value: "8707641344"
+      - key: PTC_SUPPORT_EMAIL
+        value: business.gauravstudio@gmail.com
